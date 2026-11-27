@@ -1,0 +1,26 @@
+body {
+background-color: #f0f0f0;
+font-family: "Times New Roman", serif;
+}
+h1 {
+color: darkred;
+border-bottom: 2px solid #333;
+}
+a:hover {
+color: orange;
+text-decoration: underline;
+}
+* { box-sizing: border-box; }
+main { width: 100%; max-width: 60rem; margin-inline: auto; }
+.card { padding: 1.5rem; border: 1px solid #999; border-radius: 0.5rem; }
+img { max-width: 100%; height: auto; }
+a:focus-visible { outline: 2px solid darkblue; outline-offset: 3px; }
+
+@media (max-width: 768px) {
+body { margin: 0.75rem; }
+.card { padding: 1rem; }
+}
+@media print {
+body { background: white; color: black; margin: 0; }
+nav { display: none; }
+a { color: black; }
