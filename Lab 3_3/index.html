@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Коментарі</title>
+</head>
+<body>
+
+    <h2>Додати коментар</h2>
+
+    <form id="commentForm" onsubmit="addComment(event);">
+        <input type="text" id="name" placeholder="Введіть ім'я">
+        <br><br>
+
+        <textarea id="comment" placeholder="Введіть коментар"></textarea>
+        <br><br>
+
+        <button type="submit">Додати</button>
+    </form>
+
+    <h2>Список коментарів</h2>
+
+    <div id="comments"></div>
+
+    <script>
+        const form = document.getElementById("commentForm");
+        const nameInput = document.getElementById("name");
+        const commentInput = document.getElementById("comment");
+        const commentsContainer = document.getElementById("comments");
+
+        function addComment(event) {
+            event.preventDefault();
+
+            const name = nameInput.value.trim();
+            const comment = commentInput.value.trim();
+
+            if (name === "" || comment === "") {
+                return;
+            }
+
+            const newComment = document.createElement("div");
+
+            const author = document.createElement("h3");
+            author.textContent = name;
+
+            const text = document.createElement("p");
+            text.textContent = comment;
+
+            newComment.appendChild(author);
+            newComment.appendChild(text);
+
+            commentsContainer.appendChild(newComment);
+
+            nameInput.value = "";
+            commentInput.value = "";
+        };
+    </script>
+
+</body>
+</html>
