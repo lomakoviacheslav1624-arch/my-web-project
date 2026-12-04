@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Привітання</title>
+</head>
+<body>
+    <h1>Реактивне оновлення DOM</h1>
+    <label for="name">Введіть ім'я</label>
+    <input type="text" id="name" oninput="updateGreeting()">
+
+    <p id="greeting"></p>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const greeting = document.getElementById("greeting");
+
+        function updateGreeting() {
+            if (nameInput.value === "") {
+                greeting.textContent = "";
+            } else {
+                greeting.textContent = "Вітаю, " + nameInput.value;
+            }
+        };
+    </script>
+
+</body>
+</html>
