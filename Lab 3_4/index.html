@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завантаження даних</title>
+</head>
+<body>
+
+    <h2>Завантаження HTML-сторінки</h2>
+
+    <button id="loadButton">Завантажити дані</button>
+
+    <div id="container"></div>
+
+    <script>
+        document.getElementById("loadButton").addEventListener("click", function() {
+
+            const container = document.getElementById("container");
+
+            fetch("https://web2025-test-data.ikto.net/motivation.html", {
+                method: "GET"
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Не вдалося завантажити файл");
+                }
+
+                return response.text();
+            })
+            .then(data => {
+                container.innerHTML = data;
+            })
+            .catch(error => {
+                container.innerHTML = 
+                    "<p style='color: red;'>Помилка: файл motivation.html недоступний!</p>";
+            });
+
+        });
+    </script>
+
+</body>
+</html>
