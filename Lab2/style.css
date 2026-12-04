@@ -1,11 +1,44 @@
 body {
-background-color: #f0f0f0;
+background-color: #cfc;
 font-family: "Times New Roman", serif;
+}
+body.dark {
+    color: white;
+    background-color: #333;
 }
 h1 {
 color: darkred;
 border-bottom: 2px solid #333;
 }
+.dark h1 {
+color: #fcc;
+border-bottom: 2px solid #bbbbbb;
+}
+h2 {
+color: rgb(16, 0, 139);
+border-bottom: 2px solid #333333;
+}
+.dark h2 {
+color: rgb(199, 199, 255);
+border-bottom: 2px solid #bbbbbb;
+}
+button{
+background-color: #bbeebb;
+color: black;
+border: 1px solid #999;
+padding: 1rem;
+border-radius: 1.25rem;
+}
+.dark button{
+background-color: #464;
+color: white;
+border: 1px solid #bbb;
+}
+
+button:hover{
+    background-color: #a5d6a7;
+}
+
 a:hover {
 color: orange;
 text-decoration: underline;
@@ -24,3 +57,4 @@ body { margin: 0.75rem; }
 body { background: white; color: black; margin: 0; }
 nav { display: none; }
 a { color: black; }
+}
